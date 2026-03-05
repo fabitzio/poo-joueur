@@ -21,10 +21,6 @@ class Joueur():
               liste des armes: {self.armes}
               """)
 
-# Ta mission : crée une classe Guerrier qui hérite de Joueur et ajoute :
-
-# Un attribut armure (une string, ex: "cuir", "acier")
-# Une méthode afficher_stats() qui affiche les mêmes infos que le parent mais ajoute l'armure
 
 class Guerrier(Joueur):
     def __init__(self, nom, temps_de_jeu, quetes_reussies, armes, armure):
@@ -34,7 +30,16 @@ class Guerrier(Joueur):
         super().afficher_stats()
         print(f"Armure: {self.armure}")
 
-    
+class Mage(Joueur):
+    def __init__(self, nom, temps_de_jeu, quetes_reussies, armes,sorts=None):
+        super().__init__(nom, temps_de_jeu, quetes_reussies, armes)
+        self.sorts=sorts if sorts is not None else []
+    def apprendre_sort(self,sort):
+        self.sorts.append(sort)
+        print(f"Le sort {sort} a bien été ajouté")
+    def afficher_stats(self):
+        super().afficher_stats()
+        print(f"Voici la liste des sorts: {self.sorts}")
 
 joueur1 = Joueur("Fabrice")
 joueur1.ajouter_arme("épée")
@@ -48,6 +53,13 @@ joueur1.ajouter_arme("épée")
 print(joueur2.armes)
 
 guerrier1 = Guerrier("Arthur", 0, 0, None, "acier")
-guerrier1.ajouter_arme("épée")
+guerrier1.ajouter_arme("hache")
 guerrier1.completer_quete("Tuer le dragon")
+guerrier1.ajouter_temps(17)
 guerrier1.afficher_stats()
+joueur1.afficher_stats()
+
+mage1 = Mage("Merlin", 0, 0, None)
+mage1.apprendre_sort("boule de feu")
+mage1.ajouter_arme("bâton")
+mage1.afficher_stats()
